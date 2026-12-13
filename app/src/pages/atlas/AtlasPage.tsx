@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowDown, ArrowRight, Languages, Linkedin, Mail, Menu, Moon, Sun, X } from "lucide-react";
 import { Analytics } from "@vercel/analytics/react";
 import CookieConsentBanner from "../../components/CookieConsentBanner";
@@ -8,7 +8,6 @@ import { atlasContent } from "./atlasContent";
 import "../../index.css";
 import "./atlas.css";
 
-const AtlasDemo = lazy(() => import("./demo/AtlasDemo"));
 const WA = "https://wa.me/573184153180?text=Hola%2C%20quiero%20solicitar%20una%20demostraci%C3%B3n%20de%20Nexo.";
 const ids = ["modulos", "flujo", "demo", "gobierno", "preguntas"];
 
@@ -18,7 +17,6 @@ export default function AtlasPage() {
   const [locale, setLocale] = useState<Locale>(getInitialLocale);
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
   const [menu, setMenu] = useState(false);
-  const [demoReady, setDemoReady] = useState(false);
   const t = atlasContent[locale];
   useEffect(() => {
     applyPreferences(locale, theme); document.title = t.meta.title;
@@ -32,7 +30,6 @@ export default function AtlasPage() {
     schema.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Nexo", applicationCategory: "BusinessApplication", operatingSystem: "Web", description: t.meta.description, url: "https://somacoretech.com/productos/nexo", creator: { "@type": "Organization", name: "SOMA Core", taxID: "902080602-8" } });
     return () => schema?.remove();
   }, [locale, theme, t]);
-  useEffect(() => { const node = document.getElementById("demo"); if (!node || !("IntersectionObserver" in window)) { queueMicrotask(() => setDemoReady(true)); return; } const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { setDemoReady(true); observer.disconnect(); } }, { rootMargin: "500px" }); observer.observe(node); return () => observer.disconnect(); }, []);
   const scroll = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   return <div className="atlas-site"><Analytics />
     <header className="atlas-header"><div className="atlas-utility"><div className="container"><a href="/">{t.back}</a><span>{t.signature}</span></div></div><div className="container atlas-nav">
@@ -44,7 +41,7 @@ export default function AtlasPage() {
       <div className="atlas-hero-visual" aria-label={locale === "es" ? "Vista de Nexo" : "Nexo preview"}><div className="atlas-halo"/><img className="atlas-owl" src="/nexo-bee-hd.webp" alt={locale === "es" ? "Abeja de papel, símbolo de Nexo" : "Paper bee, Nexo symbol"} width="1200" height="1200" fetchPriority="high"/><div className="atlas-ui-card main"><span>NEXO / NETWORK</span><strong>94.8%</strong><small>{locale === "es" ? "documentos al día" : "documents current"}</small><div className="atlas-spark"><i/><i/><i/><i/><i/></div></div><div className="atlas-ui-card alert"><b>FAC-2094</b><span>{locale === "es" ? "En revisión" : "Under review"}</span><em>12:40</em></div><div className="atlas-ui-card asset"><span>PAG-0841</span><b>{locale === "es" ? "Programado" : "Scheduled"}</b></div></div></div><div className="container atlas-proof">{t.proof.map((item, i) => <div key={item}><span>0{i + 1}</span><strong>{item}</strong></div>)}</div></section>
       <section id="modulos" className="atlas-section atlas-modules"><div className="container"><SectionHead {...t.sections.modules}/><div className="atlas-module-grid">{t.modules.map(([name, copy], i) => <article key={name} className={i === 0 ? "wide" : ""}><span>0{i + 1}</span><h3>{name}</h3><p>{copy}</p><div className="module-line"/></article>)}</div></div></section>
       <section id="flujo" className="atlas-section atlas-flow"><div className="container"><SectionHead {...t.sections.flow}/><div className="atlas-flow-grid">{t.flow.map(([name, copy], i) => <article key={name}><b>{String(i + 1).padStart(2, "0")}</b><h3>{name}</h3><p>{copy}</p></article>)}</div></div></section>
-      <section id="demo" className="atlas-section atlas-demo-section"><div className="container"><SectionHead {...t.sections.demo}/>{demoReady ? <Suspense fallback={<div className="atlas-demo-placeholder" aria-busy="true">NEXO</div>}><AtlasDemo locale={locale}/></Suspense> : <div className="atlas-demo-placeholder"><img src="/nexo-bee-hd.webp" alt=""/><span>NEXO</span></div>}</div></section>
+      <section id="demo" className="atlas-section atlas-demo-section"><div className="container"><SectionHead {...t.sections.demo}/><div className="atlas-video"><video controls playsInline preload="none" poster="/videos/nexo-demo-poster.webp" width="1920" height="1080" aria-label={t.videoLabel}><source src="/videos/nexo-demo.mp4" type="video/mp4"/></video></div></div></section>
       <section id="gobierno" className="atlas-section atlas-governance"><div className="container atlas-two-col"><SectionHead {...t.sections.governance}/><div className="atlas-governance-list">{t.governance.map(([name, copy], i) => <article key={name}><span>{String(i + 1).padStart(2, "0")}</span><div><h3>{name}</h3><p>{copy}</p></div></article>)}</div></div></section>
       <section id="preguntas" className="atlas-section atlas-faq"><div className="container atlas-two-col"><SectionHead {...t.sections.faq}/><div>{t.faq.map(([q, a]) => <details key={q}><summary>{q}<span>+</span></summary><p>{a}</p></details>)}</div></div></section>
       <section id="contacto" className="atlas-cta"><div className="container"><img src="/nexo-bee-hd.webp" alt=""/><div><span>{t.signature}</span><h2>{t.cta.title}</h2><p>{t.cta.copy}</p></div><div className="atlas-cta-actions"><a className="atlas-button light" href={WA}>{t.cta.whatsapp}<ArrowRight size={18}/></a><a href="mailto:contacto@somacoretech.com">{t.cta.email}</a></div></div></section></main>
