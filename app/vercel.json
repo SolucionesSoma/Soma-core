@@ -25,6 +25,14 @@
       "destination": "/index.html"
     },
     {
+      "source": "/productos/relay",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/productos/relay/",
+      "destination": "/index.html"
+    },
+    {
       "source": "/productos/hopi",
       "destination": "/productos/hopi/index.html"
     },

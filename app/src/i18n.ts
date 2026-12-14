@@ -73,8 +73,8 @@ export const translations = {
       ],
       [
         "Relay",
-        "Mensajería masiva y construcción de flujos de chatbot adaptados a cada operación.",
-        "Mensajería · Automatización · Chatbots",
+        "Solicitudes de gasto con soporte, aprobación por niveles y registro en el ERP, con trazabilidad de cada decisión.",
+        "Gastos · Aprobaciones · ERP",
       ],
     ],
     development: [
@@ -261,8 +261,8 @@ export const translations = {
       ],
       [
         "Relay",
-        "Bulk messaging and custom chatbot flow creation for every operation.",
-        "Messaging · Automation · Chatbots",
+        "Expense requests with supporting documents, approval by level and ERP posting, with every decision traced.",
+        "Expenses · Approvals · ERP",
       ],
     ],
     development: [

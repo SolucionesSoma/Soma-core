@@ -273,6 +273,8 @@ function HomePage() {
                       <img src="/images/products/orbit-hero-demo.webp" alt={locale === "es" ? "Zorro de Orbit junto al dashboard del aplicativo" : "Orbit fox alongside the application dashboard"} width="1200" height="674" loading="lazy" decoding="async" />
                     ) : name === "Hopi" ? (
                       <img src="/images/products/hopi-hero-demo.webp" alt={locale === "es" ? "Conejo de Hopi junto a la demo de operación de restaurante" : "Hopi rabbit alongside the restaurant operations demo"} width="1600" height="900" loading="lazy" decoding="async" />
+                    ) : name === "Relay" ? (
+                      <img src="/images/products/relay-hero-demo.webp" alt={locale === "es" ? "Castor de Relay junto a la pantalla de aprobación de gastos" : "Relay beaver alongside the expense approval screen"} width="1672" height="941" loading="lazy" decoding="async" />
                     ) : name === "Atlas" ? (
                       <img src="/images/products/atlas-hero-demo.webp" alt={locale === "es" ? "Búho de Atlas junto al dashboard analítico" : "Atlas owl alongside the analytics dashboard"} width="1672" height="941" loading="lazy" decoding="async" />
                     ) : (
@@ -305,6 +307,11 @@ function HomePage() {
                       ) : name === "Atlas" ? (
                         <a className="inline-link" href={`/productos/atlas${locale === "en" ? "?lang=en" : ""}`}>
                           {locale === "es" ? "Conocer Atlas" : "Explore Atlas"}
+                          <ArrowRight size={16} />
+                        </a>
+                      ) : name === "Relay" ? (
+                        <a className="inline-link" href={`/productos/relay${locale === "en" ? "?lang=en" : ""}`}>
+                          {locale === "es" ? "Conocer Relay" : "Explore Relay"}
                           <ArrowRight size={16} />
                         </a>
                       ) : name === "Hopi" ? (
